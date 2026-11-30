@@ -65,6 +65,7 @@
   /* youtube reel cards */
   .reels{display:grid;gap:var(--gutter);grid-template-columns:repeat(2,1fr);margin-top:1.6em}
   @media (max-width:640px){.reels{grid-template-columns:1fr}}
+  .reels .clip{margin:0}
   .reel{
     border:var(--rule) solid var(--ink);border-radius:var(--r);overflow:hidden;
     display:grid;grid-template-rows:1fr auto;text-decoration:none;color:inherit;
@@ -113,6 +114,18 @@
       </video>
       <figcaption>Maho — animated loop</figcaption>
     </figure>
+  </section>
+
+  <section class="panel">
+    <h2>Animation samples</h2>
+    <p class="role">Short clips</p>
+    <div class="reels">
+      <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/ssstwitter.com_1796059593233.mp4"></video></figure>
+      <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/ssstwitter.com_1796059773443.mp4"></video></figure>
+      <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/ssstwitter.com_1796060024428.mp4"></video></figure>
+      <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/ssstwitter.com_1796060443004.mp4"></video></figure>
+      <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/ssstwitter.com_1796060480149.mp4"></video></figure>
+    </div>
   </section>
 
   <section class="panel">
