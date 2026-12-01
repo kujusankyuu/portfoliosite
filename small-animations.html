@@ -63,26 +63,10 @@
   }
   .clip figcaption span{display:block;font-weight:400;margin-top:2px}
 
-  /* youtube reel cards */
+  /* clip grid */
   .reels{display:grid;gap:var(--gutter);grid-template-columns:repeat(2,1fr);margin-top:1.6em}
   @media (max-width:640px){.reels{grid-template-columns:1fr}}
   .reels .clip{margin:0}
-  .reel{
-    border:var(--rule) solid var(--ink);border-radius:var(--r);overflow:hidden;
-    display:grid;grid-template-rows:1fr auto;text-decoration:none;color:inherit;
-    background-color:var(--paper);transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .reel:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-  .reel .frame{
-    position:relative;aspect-ratio:16/9;
-    display:grid;place-items:center;
-    background-image:radial-gradient(var(--tone) 0.9px, transparent 1px);
-    background-size:4.5px 4.5px;
-  }
-  .reel .frame svg{width:clamp(56px,20%,88px);height:auto}
-  .reel .meta{border-top:2px solid var(--ink);background:var(--paper);padding:12px 14px;display:grid;gap:2px}
-  .reel .meta b{font-size:.95rem}
-  .reel .meta span{font-size:.82rem}
 
   footer{text-align:center;padding:6px 0 26px;font-size:.85rem}
   a{color:var(--ink)}
@@ -115,21 +99,6 @@
       <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/cute%20animation.mp4"></video><figcaption>Cute animation<span>A chibi Luxiem tribute set to the song <i>Tane no Uta</i>, opening on a hand-lettered title card.</span></figcaption></figure>
       <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/walking.mp4"></video><figcaption>Walking<span>A white-haired character in a purple coat, hair and coat caught in the wind against a cloudy sky.</span></figcaption></figure>
       <figure class="clip"><video controls loop muted playsinline preload="metadata" src="pics/mahoraga.mp4"></video><figcaption>Mahoraga<span>A quick summoning beat: a close-up reaction, then the wheel-crowned Mahoraga rises into frame.</span></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>On YouTube</h2>
-    <p class="lede">Two more clips, hosted on YouTube. Each opens in a new tab.</p>
-    <div class="reels">
-      <a class="reel" href="https://youtu.be/sGsjJdUwieM" target="_blank" rel="noopener">
-        <div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="var(--paper)" stroke="var(--ink)" stroke-width="7"/><path d="M40 30 L74 50 L40 70 Z" fill="var(--ink)"/></svg></div>
-        <div class="meta"><b>Watch on YouTube</b><span>youtu.be/sGsjJdUwieM</span></div>
-      </a>
-      <a class="reel" href="https://youtu.be/A4C2VYzNpGI" target="_blank" rel="noopener">
-        <div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="var(--paper)" stroke="var(--ink)" stroke-width="7"/><path d="M40 30 L74 50 L40 70 Z" fill="var(--ink)"/></svg></div>
-        <div class="meta"><b>Watch on YouTube</b><span>youtu.be/A4C2VYzNpGI</span></div>
-      </a>
     </div>
   </section>
 
