@@ -486,6 +486,11 @@
   .page:has(> .hero:not([hidden])){min-height:100vh;min-height:100dvh;grid-template-rows:minmax(0,1fr) auto minmax(min-content,1fr)}
   .page > .hero{grid-row:2}
   .page:has(> .hero:not([hidden])) > footer{grid-row:3;align-self:end}
+  @media (max-width:759px){   /* stacked card fills a phone: just center what fits, no spacer row */
+    .page:has(> .hero:not([hidden])){grid-template-rows:1fr auto}
+    .page > .hero{grid-row:1;align-self:center}
+    .page:has(> .hero:not([hidden])) > footer{grid-row:2}
+  }
   .clips{display:grid;gap:var(--gutter);grid-template-columns:repeat(2,1fr)}
   @media (max-width:640px){.clips{grid-template-columns:1fr}}
   .clip{border:var(--rule) solid var(--ink);border-radius:var(--r);overflow:hidden;background:#000}
