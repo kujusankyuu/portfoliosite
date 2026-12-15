@@ -466,31 +466,27 @@
   #lb figure{ overflow:hidden; }
 
 
-  /* ---------- tabs ---------- */
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:2.2em}
-  .tabs button{
-    font-family:inherit;font-weight:900;font-size:.85rem;
+  /* ---------- site nav ---------- */
+  .sitenav{display:flex;flex-wrap:wrap;gap:8px}
+  .sitenav[hidden]{display:none}
+  .sitenav a{
+    font-weight:900;font-size:.85rem;text-decoration:none;
     color:var(--ink);background:var(--paper);
-    border:2px solid var(--ink);border-radius:var(--r-xs);
-    padding:.35em .9em;cursor:pointer;
+    border:2px solid var(--ink);border-radius:8px;padding:.35em .9em;
     transition:transform .12s ease, box-shadow .12s ease;
   }
-  .tabs button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);transform:none;box-shadow:none}
+  .sitenav a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .sitenav a[aria-current]{background:var(--ink);color:var(--paper)}
+  .page > .sitenav{grid-column:1 / -1}
+  .nameplate .sitenav{margin-top:2.2em}
+  .hero[hidden],.view[hidden]{display:none}
   .view{display:grid;gap:var(--gutter)}
-  .view[hidden]{display:none}
   #view-game-assets figure{margin:0}
   .worklist.one{grid-template-columns:minmax(0,520px)}
-  @media (prefers-reduced-motion: no-preference){
-    .view:not([hidden]) > *{opacity:0;animation:ink .45s ease forwards}
-    .view:not([hidden]) > *:nth-child(1){animation-delay:.02s}
-    .view:not([hidden]) > *:nth-child(2){animation-delay:.12s}
-    .view:not([hidden]) > *:nth-child(3){animation-delay:.2s}
-  }
 
   /* ---------- one page-load sequence ---------- */
   @media (prefers-reduced-motion: no-preference){
-    .page > section.hero{opacity:0;animation:ink .5s ease forwards}
+    .hero, .view > *{opacity:0;animation:ink .5s ease forwards}
     @keyframes ink{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
 
@@ -498,6 +494,16 @@
 </head>
 <body>
 <main class="page">
+
+  <nav class="sitenav bar" aria-label="Site" hidden>
+    <a href="#">Home</a>
+    <a href="#animation">Animation</a>
+    <a href="#thumbnails">Thumbnails</a>
+    <a href="#game-assets">Game assets</a>
+    <a href="comics.html">Comics</a>
+    <a href="#character-design">Character design</a>
+    <a href="#about">About</a>
+  </nav>
 
   <section class="hero">
     <div class="portrait">
@@ -507,18 +513,18 @@
       <h1>Alyrice</h1>
       <p class="given">Illustrator, animator &amp; Live2D artist in Kyle, Texas</p>
       <p class="lede">I draw characters for streamers and studios. Eight years of illustration, a year animating shorts for Nijisanji EN, and a very large stack of finished pages.</p>
-      <nav class="tabs" role="tablist" aria-label="Sections">
-        <button type="button" role="tab" id="tab-animations" aria-controls="view-animations" aria-selected="false" data-view="animations">Animations</button>
-        <button type="button" role="tab" id="tab-game-assets" aria-controls="view-game-assets" aria-selected="false" data-view="game-assets">Game assets</button>
-        <button type="button" role="tab" id="tab-character" aria-controls="view-character" aria-selected="false" data-view="character">Character designs</button>
-        <button type="button" role="tab" id="tab-thumbnails" aria-controls="view-thumbnails" aria-selected="false" data-view="thumbnails">YouTube Thumbnails</button>
-        <button type="button" role="tab" id="tab-comics" aria-controls="view-comics" aria-selected="false" data-view="comics">Comics</button>
-        <button type="button" role="tab" id="tab-about" aria-controls="view-about" aria-selected="false" data-view="about">About</button>
+      <nav class="sitenav" aria-label="Site">
+        <a href="#animation">Animation</a>
+        <a href="#thumbnails">Thumbnails</a>
+        <a href="#game-assets">Game assets</a>
+        <a href="comics.html">Comics</a>
+        <a href="#character-design">Character design</a>
+        <a href="#about">About</a>
       </nav>
     </div>
   </section>
 
-  <div class="view" id="view-animations" role="tabpanel" aria-labelledby="tab-animations" hidden>
+  <div class="view" id="view-animation" hidden>
   <section class="panel" id="motion">
     <div class="case-head">
       <h2>Animation</h2>
@@ -554,7 +560,7 @@
   </section>
   </div>
 
-  <div class="view" id="view-game-assets" role="tabpanel" aria-labelledby="tab-game-assets" hidden>
+  <div class="view" id="view-game-assets" hidden>
   <section class="panel" id="game">
     <div class="case-head">
       <h2>Princess Party</h2>
@@ -648,7 +654,7 @@
   </section>
   </div>
 
-  <div class="view" id="view-character" role="tabpanel" aria-labelledby="tab-character" hidden>
+  <div class="view" id="view-character-design" hidden>
   <section class="panel" id="work">
     <div class="case-head">
       <h2>Mago Hago</h2>
@@ -754,7 +760,7 @@
   </section>
   </div>
 
-  <div class="view" id="view-thumbnails" role="tabpanel" aria-labelledby="tab-thumbnails" hidden>
+  <div class="view" id="view-thumbnails" hidden>
   <section class="panel" id="thumbnails">
     <div class="case-head">
       <h2>Stream thumbnails</h2>
@@ -788,21 +794,7 @@
   </section>
   </div>
 
-  <div class="view" id="view-comics" role="tabpanel" aria-labelledby="tab-comics" hidden>
-  <section class="panel toned">
-    <div class="worklist one">
-      <div class="workitem">
-        <div class="card">
-          <h3>Comics</h3>
-          <p>Short comics drawn for VTubers, including a shot-for-shot Howl's Moving Castle recreation with Gavis Bettel and Magni Dezmond.</p>
-        </div>
-        <a class="btn" href="comics.html">Read the comics</a>
-      </div>
-    </div>
-  </section>
-  </div>
-
-  <div class="view" id="view-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+  <div class="view" id="view-about" hidden>
   <section class="panel" id="about">
     <h2>Where I've worked</h2>
     <ul class="credits">
@@ -903,41 +895,25 @@
 </script>
 
 <script>
+// One page at a time: the address (#game-assets, #about...) picks the view; no address is Home.
 (function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
-  var views = {};
-  tabs.forEach(function(t){ views[t.dataset.view] = document.getElementById('view-' + t.dataset.view); });
-  function show(key, push){
-    tabs.forEach(function(t){
-      var on = t.dataset.view === key;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      views[t.dataset.view].hidden = !on;
+  var hero = document.querySelector('.hero'), bar = document.querySelector('.sitenav.bar');
+  var views = [].slice.call(document.querySelectorAll('.view'));
+  var old = {motion:'animation', game:'game-assets', work:'character-design'};   // links shared before the redesign
+  function show(){
+    var key = location.hash.slice(1), open = null;
+    key = old[key] || key;
+    views.forEach(function(v){ v.hidden = v.id !== 'view-' + key; if(!v.hidden) open = v; });
+    hero.hidden = !!open;
+    bar.hidden = !open;
+    bar.querySelectorAll('a').forEach(function(a){
+      if(open && a.getAttribute('href') === '#' + key) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
     });
-    if(push){
-      history.pushState({v:key}, '', key ? '#' + key : location.pathname);
-      if(views[key]) views[key].scrollIntoView({behavior:'smooth', block:'start'});
-    }
+    window.scrollTo({top:0, behavior:'instant'});
   }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      if(t.getAttribute('aria-selected') === 'true'){ show(null, true); window.scrollTo({top:0,behavior:'smooth'}); }
-      else show(t.dataset.view, true);
-    });
-  });
-  // arrow keys move along the tab row
-  document.querySelector('.tabs').addEventListener('keydown', function(e){
-    var i = tabs.indexOf(document.activeElement);
-    if(i < 0) return;
-    var n = e.key === 'ArrowRight' ? i+1 : e.key === 'ArrowLeft' ? i-1 : -1;
-    if(n < 0 || n >= tabs.length) return;
-    e.preventDefault(); tabs[n].focus();
-  });
-  function fromHash(){
-    var key = location.hash.replace('#','');
-    show(views[key] ? key : null, false);
-  }
-  window.addEventListener('popstate', fromHash);
-  fromHash();
+  window.addEventListener('hashchange', show);
+  show();
 })();
 </script>
 </body>

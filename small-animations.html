@@ -43,14 +43,19 @@
   h2{font-size:clamp(1.25rem,3.4vw,1.85rem);margin-bottom:.5em}
   .role{font-weight:700;font-size:.95rem}
   .lede{max-width:60ch;margin:.8em 0 0}
-  .back{
-    display:inline-block;margin-bottom:1.2em;
-    font-weight:900;font-size:.95rem;text-decoration:none;color:var(--ink);
-    border:var(--rule) solid var(--ink);border-radius:8px;
-    padding:.4em 1.1em;background:var(--paper);
-  }
-  .back:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 
+  /* ---------- site nav ---------- */
+  .sitenav{display:flex;flex-wrap:wrap;gap:8px}
+  .sitenav[hidden]{display:none}
+  .sitenav a{
+    font-weight:900;font-size:.85rem;text-decoration:none;
+    color:var(--ink);background:var(--paper);
+    border:2px solid var(--ink);border-radius:8px;padding:.35em .9em;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .sitenav a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .sitenav a[aria-current]{background:var(--ink);color:var(--paper)}
+  .page > .sitenav{grid-column:1 / -1}
   /* local clip */
   .clip{
     border:var(--rule) solid var(--ink);border-radius:var(--r);
@@ -84,8 +89,17 @@
 <body>
 <main class="page">
 
+  <nav class="sitenav bar" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="index.html#animation" aria-current="page">Animation</a>
+    <a href="index.html#thumbnails">Thumbnails</a>
+    <a href="index.html#game-assets">Game assets</a>
+    <a href="comics.html">Comics</a>
+    <a href="index.html#character-design">Character design</a>
+    <a href="index.html#about">About</a>
+  </nav>
+
   <section class="panel">
-    <a class="back" href="index.html">Back to the portfolio</a>
     <h1>Small Animations</h1>
     <p class="lede">Emotes, stream transitions, loops and other short motion work outside the Nijisanji EN shorts.</p>
   </section>
